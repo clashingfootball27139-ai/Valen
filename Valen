@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6; /* Soft pink background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        #container { text-align: center; }
+
+        h1 { color: #d63384; font-size: 2.5rem; }
+
+        #main-gif {
+            width: 300px;
+            height: auto;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #yesBtn:hover { transform: scale(1.1); }
+
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+            position: absolute; /* Needed for jumping effect */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1 id="questionText">Will you be my Valentine? 💖</h1>
+        <img id="main-gif" src="https://media.giphy.com" alt="Puppy eyes">
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes! 😍</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const gif = document.getElementById("main-gif");
+        const text = document.getElementById("questionText");
+
+        // The "Runaway" Logic
+        noBtn.addEventListener("mouseover", () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // The Success Logic
+        yesBtn.addEventListener("click", () => {
+            text.innerHTML = "Yay! See you on the 14th! ❤️";
+            // Celebratory GIF (Happy Dog)
+            gif.src = "https://media.giphy.com"; 
+            // Better to use a specific celebratory one like this:
+            gif.src = "https://media.giphy.com";
+            
+            noBtn.style.display = "none"; // Hide the No button forever
+        });
+    </script>
+</body>
+</html>
